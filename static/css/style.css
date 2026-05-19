@@ -1,0 +1,755 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ================= BODY ================= */
+
+body{
+
+    font-family: 'Poppins', sans-serif;
+
+    color: white;
+
+    overflow-x: hidden;
+
+    background: linear-gradient(
+        -45deg,
+        #020617,
+        #0b1437,
+        #1e293b,
+        #3b0764
+    );
+
+    background-size: 400% 400%;
+
+    animation: footballBackground 12s ease infinite;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 50px;
+
+    background-color: rgba(15, 23, 42, 0.95);
+
+    backdrop-filter: blur(10px);
+
+    border-bottom: 2px solid #facc15;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 1000;
+}
+
+
+nav h1{
+
+    color: #facc15;
+
+    font-size: 38px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    text-shadow: 0px 0px 10px rgba(250, 204, 21, 0.4);
+}
+
+
+nav ul{
+    display: flex;
+    align-items: center;
+
+    list-style: none;
+
+    gap: 30px;
+}
+
+nav ul li{
+    display: flex;
+    align-items: center;
+}
+
+nav ul li a{
+
+    text-decoration: none;
+
+    color: white;
+
+    transition: 0.3s;
+}
+
+
+nav ul li a:hover{
+
+    color: #facc15;
+}
+
+
+nav ul li:hover{
+
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+
+/* ================= HERO SECTION ================= */
+
+.hero{
+
+    height: 90vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 0 20px;
+
+    background: linear-gradient(
+        rgba(0,0,0,0.5),
+        rgba(0,0,0,0.7)
+    ),
+
+    url("https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1600");
+
+    background-size: cover;
+    background-position: center;
+}
+
+
+.hero h2{
+
+    font-size: 72px;
+
+    margin-bottom: 25px;
+
+    color: #ffffff;
+
+    text-shadow: 0px 0px 20px rgba(250, 204, 21, 0.6);
+}
+
+
+.hero p{
+
+    width: 800px;
+
+    max-width: 90%;
+
+    font-size: 22px;
+
+    line-height: 1.8;
+
+    margin-bottom: 40px;
+
+    color: #e5e7eb;
+}
+
+
+.hero button{
+
+    padding: 16px 40px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #facc15,
+        #eab308
+    );
+
+    color: #111827;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    box-shadow: 0px 0px 20px rgba(250, 204, 21, 0.5);
+}
+
+
+.hero button:hover{
+
+    transform: scale(1.08);
+
+    background: linear-gradient(
+        135deg,
+        #fde047,
+        #facc15
+    );
+}
+
+
+/* ================= PRODUCTS SECTION ================= */
+
+.products{
+
+    padding: 100px 50px;
+
+    background-color: #111827;
+
+    text-align: center;
+}
+
+
+.products h2{
+
+    font-size: 52px;
+
+    margin-bottom: 60px;
+
+    color: #facc15;
+
+    text-shadow: 0px 0px 15px rgba(250, 204, 21, 0.3);
+}
+
+
+.product-container{
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 40px;
+
+    flex-wrap: wrap;
+}
+
+
+.product-card{
+
+    width: 320px;
+
+    background: linear-gradient(
+        180deg,
+        #1e293b,
+        #0f172a
+    );
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    transition: 0.4s;
+
+    box-shadow: 0px 0px 25px rgba(0,0,0,0.5);
+
+    border: 1px solid rgba(250, 204, 21, 0.15);
+}
+
+
+.product-card:hover{
+
+    transform: translateY(-12px) scale(1.02);
+
+    box-shadow: 0px 0px 35px rgba(250, 204, 21, 0.25);
+}
+
+
+.product-card img{
+
+    width: 100%;
+
+    height: 320px;
+
+    object-fit: cover;
+}
+
+
+.product-card h3{
+
+    margin-top: 20px;
+
+    font-size: 28px;
+
+    color: #ffffff;
+}
+
+
+.product-card p{
+
+    margin: 18px 0;
+
+    font-size: 22px;
+
+    color: #facc15;
+}
+
+
+.product-card button{
+
+    margin-bottom: 25px;
+
+    padding: 14px 30px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #facc15,
+        #eab308
+    );
+
+    color: #111827;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.product-card button:hover{
+
+    transform: scale(1.08);
+
+    background: linear-gradient(
+        135deg,
+        #fde047,
+        #facc15
+    );
+}
+
+
+/* ================= FORM SECTION ================= */
+
+.form-container{
+
+    height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        rgba(0,0,0,0.75),
+        rgba(0,0,0,0.85)
+    ),
+
+    url("https://images.unsplash.com/photo-1551958219-acbc608c6377?q=80&w=1600");
+
+    background-size: cover;
+    background-position: center;
+}
+
+
+form{
+
+    width: 420px;
+
+    padding: 45px;
+
+    background: rgba(15, 23, 42, 0.95);
+
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+
+    border: 1px solid rgba(250, 204, 21, 0.2);
+
+    box-shadow: 0px 0px 30px rgba(0,0,0,0.5);
+
+    backdrop-filter: blur(10px);
+}
+
+
+form h2{
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+    color: #facc15;
+
+    font-size: 34px;
+}
+
+
+form input{
+
+    padding: 16px;
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    border-radius: 12px;
+
+    outline: none;
+
+    font-size: 16px;
+
+    background-color: #1e293b;
+
+    color: white;
+}
+
+
+form input::placeholder{
+
+    color: #9ca3af;
+}
+
+
+form input:focus{
+
+    border: 1px solid #facc15;
+
+    box-shadow: 0px 0px 10px rgba(250, 204, 21, 0.4);
+}
+
+
+form button{
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #facc15,
+        #eab308
+    );
+
+    color: #111827;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+form button:hover{
+
+    transform: scale(1.03);
+
+    background: linear-gradient(
+        135deg,
+        #fde047,
+        #facc15
+    );
+}
+
+
+/* ================= FOOTER ================= */
+
+footer{
+
+    padding: 25px;
+
+    text-align: center;
+
+    background-color: #0f172a;
+
+    border-top: 2px solid #facc15;
+
+    color: #d1d5db;
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media(max-width: 900px){
+
+    nav{
+
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+    nav ul{
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+    .hero h2{
+
+        font-size: 48px;
+    }
+
+    .hero p{
+
+        width: 95%;
+
+        font-size: 18px;
+    }
+
+    .products{
+
+        padding: 80px 20px;
+    }
+
+    .product-card{
+
+        width: 90%;
+    }
+
+    form{
+
+        width: 90%;
+    }
+}
+
+/* REMOVE BUTTON */
+
+.remove-btn{
+
+    background-color: #dc2626 !important;
+
+    color: white !important;
+}
+
+
+.remove-btn:hover{
+
+    background-color: #b91c1c !important;
+}
+
+/* QUANTITY BUTTONS */
+
+.quantity-buttons{
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+.quantity-buttons button{
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background-color: #facc15;
+
+    color: #111827;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.quantity-buttons button:hover{
+
+    transform: scale(1.1);
+
+    background-color: #fde047;
+}
+
+/* CHECKOUT BUTTON */
+
+.checkout-btn{
+
+    padding: 18px 40px !important;
+
+    background-color: #22c55e !important;
+
+    color: white !important;
+
+    font-size: 22px !important;
+
+    border-radius: 12px !important;
+
+    border: none;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.checkout-btn:hover{
+
+    background-color: #16a34a !important;
+
+    transform: scale(1.05);
+}
+
+/* SUCCESS PAGE */
+
+.success-container{
+
+    height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    background-color: #0f172a;
+}
+
+
+.success-box{
+
+    background-color: #1e293b;
+
+    padding: 60px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    color: white;
+
+    box-shadow: 0px 0px 30px rgba(255,215,0,0.3);
+}
+
+
+.success-box h1{
+
+    font-size: 45px;
+
+    margin-bottom: 20px;
+
+    color: #facc15;
+}
+
+
+.success-box p{
+
+    font-size: 20px;
+
+    margin-bottom: 15px;
+
+    line-height: 1.6;
+}
+
+
+.success-box button{
+
+    margin-top: 20px;
+
+    padding: 15px 35px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background-color: #22c55e;
+
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.success-box button:hover{
+
+    background-color: #16a34a;
+
+    transform: scale(1.05);
+}
+
+/* ================= FADE ANIMATIONS ================= */
+
+.hidden{
+
+    opacity: 0;
+    transform: translateY(40px);
+
+    transition: all 1s ease;
+}
+
+
+.show{
+
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+/* ================= SMOOTH SCROLL ================= */
+
+html{
+
+    scroll-behavior: smooth;
+}
+
+
+
+/* ================= NAVBAR TRANSITION ================= */
+
+nav{
+
+    transition: 0.4s;
+}
+
+
+
+/* ================= BUTTON EFFECT ================= */
+
+button{
+
+    transition: 0.3s ease;
+}
+
+/* ================= LIVE BACKGROUND ANIMATION ================= */
+
+@keyframes footballBackground{
+
+    0%{
+        background-position: 0% 50%;
+    }
+
+    50%{
+        background-position: 100% 50%;
+    }
+
+    100%{
+        background-position: 0% 50%;
+    }
+
+}

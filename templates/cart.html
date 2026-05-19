@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Your Cart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <h1>Estadio Store da Futbal</h1>
+
+        <ul>
+
+            <li>
+                <a href="/">Home</a>
+            </li>
+
+            <li>
+                <a href="/products">Products</a>
+            </li>
+
+            <li>
+                <a href="/cart">Cart</a>
+            </li>
+
+            {% if "user" in session %}
+
+                <li>
+                    Welcome, {{ session["user"] }} !!
+                </li>
+
+                <li>
+                    <a href="/logout">Logout</a>
+                </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+
+    <!-- ================= CART SECTION ================= -->
+
+    <section class="products">
+
+        <h2>Your Cart</h2>
+
+        <div class="product-container">
+
+            {% for item in cart_items %}
+
+            <div class="product-card">
+
+                <!-- PRODUCT IMAGE -->
+
+                <img src="{{ url_for('static', filename=item[4]) }}"
+                     alt="{{ item[2] }}">
+
+
+                <!-- PRODUCT NAME -->
+
+                <h3>{{ item[2] }}</h3>
+
+
+                <!-- UNIT PRICE -->
+
+                <p>
+                    Unit Price - ${{ item[3] }}
+                </p>
+
+
+                <!-- PRODUCT QUANTITY -->
+
+                <p>
+                    Quantity - {{ item[5] }}
+                </p>
+
+
+                <!-- TOTAL PRICE -->
+
+                <p>
+                    Total - ${{ item[3] * item[5] }}
+                </p>
+
+
+                <!-- QUANTITY BUTTONS -->
+
+                <div class="quantity-buttons">
+
+                    <!-- DECREASE BUTTON -->
+
+                    <a href="/decrease_quantity/{{ item[0] }}">
+
+                        <button>
+                            <b>-</b>
+                        </button>
+
+                    </a>
+
+
+                    <!-- INCREASE BUTTON -->
+
+                    <a href="/increase_quantity/{{ item[0] }}">
+
+                        <button>
+                            <b>+</b>
+                        </button>
+
+                    </a>
+
+                </div>
+
+
+                <!-- REMOVE BUTTON -->
+
+                <a href="/remove_from_cart/{{ item[0] }}">
+
+                    <button class="remove-btn">
+                        REMOVE
+                    </button>
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- ================= CHECKOUT BUTTON ================= -->
+
+        <div style="margin-top: 50px;">
+
+            <a href="/checkout">
+
+                <button class="checkout-btn">
+                    Proceed To Checkout
+                </button>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

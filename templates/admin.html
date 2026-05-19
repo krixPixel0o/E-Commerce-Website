@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <h1>Admin Dashboard</h1>
+
+        <ul>
+
+            <li>
+                <a href="/">Home</a>
+            </li>
+
+            <li>
+                <a href="/admin">Dashboard</a>
+            </li>
+
+            <li>
+                <a href="/logout">Logout</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section class="products">
+
+        <h2>Manage Products</h2>
+
+
+        <!-- ADD PRODUCT BUTTON -->
+
+        <div style="margin-bottom: 40px;">
+
+            <a href="/add_product">
+
+                <button class="checkout-btn">
+
+                    Add New Product
+
+                </button>
+
+            </a>
+
+        </div>
+
+
+        <!-- PRODUCT CONTAINER -->
+
+        <div class="product-container">
+
+            {% for product in products %}
+
+            <div class="product-card">
+
+                <!-- PRODUCT IMAGE -->
+
+                <img src="{{ url_for('static',
+                         filename=product[3]) }}"
+
+                     alt="{{ product[1] }}">
+
+
+                <!-- PRODUCT NAME -->
+
+                <h3>{{ product[1] }}</h3>
+
+
+                <!-- PRODUCT PRICE -->
+
+                <p>
+                    Price - ${{ product[2] }}
+                </p>
+
+
+                <!-- DELETE BUTTON -->
+
+                <a href="/delete_product/{{ product[0] }}">
+
+                    <button class="remove-btn">
+
+                        Delete Product
+
+                    </button>
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

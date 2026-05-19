@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Estadio Store</title>
+
+    <!-- CSS LINK -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <h1>Estadio Store da Futbal</h1>
+
+        <ul>
+
+            <li>
+                <a href="/">Home</a>
+            </li>
+
+            <li>
+                <a href="/products">Products</a>
+            </li>
+
+            <li>
+                <a href="/cart">Cart</a>
+            </li>
+
+
+            <!-- SESSION BASED AUTH -->
+
+            {% if "user" in session %}
+
+                <li>
+                    Welcome, {{ session["user"] }} !!
+                </li>
+
+                <li>
+                    <a href="/logout">Logout</a>
+                </li>
+
+            {% else %}
+
+                <li>
+                    <a href="/login">Login</a>
+                </li>
+
+                <li>
+                    <a href="/register">Register</a>
+                </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="hero">
+
+        <h2>Welcome to the Estadio Store, Amigo !</h2>
+
+        <p>
+
+            Here, you can find the best football merchandise,
+            from jerseys to spikes to accessories.
+
+            Become a member of our football family and enjoy
+            exclusive discounts, early access to new products,
+            and a personalized shopping experience.
+
+            Join us today and show your passion for the beautiful
+            game with our high-quality football merchandise!
+
+            Hurry Up !!!!
+
+        </p>
+
+        <a href="#products">
+            <button>
+                Shop Now !!!
+            </button>
+        </a>
+
+    </section>
+
+
+    <!-- ================= PRODUCTS SECTION ================= -->
+
+    <section class="products" id = "products">
+
+        <h2>Featured Products</h2>
+
+        <div class="product-container">
+
+            <!-- DYNAMIC PRODUCT LOOP -->
+
+            {% for product in products %}
+
+            <div class="product-card">
+
+                <img src="{{ url_for('static', filename=product[3]) }}"
+                     alt="{{ product[1] }}">
+
+                <h3>{{ product[1] }}</h3>
+
+                <p>
+                    Price - ${{ product[2] }}
+                </p>
+
+                <a href = "/add_to_cart/{{ product[0] }}">
+                    <button>
+                        Add To Cart
+                    </button>
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 Estadio Store |
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
